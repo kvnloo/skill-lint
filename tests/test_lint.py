@@ -177,6 +177,11 @@ class LinkTests(Base):
 
 
 class PrivacyTests(Base):
+    def test_home_path_ignores_repo_subdirs_named_home(self):
+        d = make_skill(self.root, "alpha", body=f"{GOOD_BODY}\nrun ~/work/repos/{'ho' + 'me'}/tools/x.py\n")
+        self.assertEqual([i for i in self.lint() if i.rule == "privacy"], [])
+        self.assertTrue(d.exists())
+
     def test_builtin_patterns_report_name_and_line_not_text(self):
         body = f"{GOOD_BODY}\npath {HOME_PATH}\nlinux {LINUX_HOME}\nmail {EMAIL}\ntok {TOKEN}\n{KEY_HEADER}\n"
         d = make_skill(self.root, "alpha", body=body)
