@@ -11,7 +11,7 @@ CONFIG_NAME = "skill-lint.toml"
 # Built from fragments so this file never contains a literal match for itself.
 _J = "".join
 DEFAULT_PRIVACY: dict[str, str] = {
-    "home-path": _J([r"/Us", r"ers/[A-Za-z0-9._-]+|/ho", r"me/[A-Za-z0-9._-]+"]),
+    "home-path": _J([r"(?<![\w.~-])(?:/Us", r"ers/[A-Za-z0-9._-]+|/ho", r"me/[A-Za-z0-9._-]+)"]),
     "private-key": _J([r"-----BE", r"GIN [A-Z ]*PRIV", r"ATE KEY"]),
     "github-token": _J([r"gh[pousr]", r"_[A-Za-z0-9]{20,}"]),
     "aws-key-id": _J([r"AK", r"IA[0-9A-Z]{16}"]),
